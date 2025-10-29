@@ -1,0 +1,20 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: "Exemplo de Stack DIO - CloudFormation"
+
+Resources:
+  S3BucketExample:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: dio-desafio-bucket
+
+  LambdaFunctionExample:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: dioLambda
+      Handler: index.handler
+      Role: arn:aws:iam::123456789012:role/lambda-role
+      Runtime: python3.9
+      Code:
+        ZipFile: |
+          def handler(event, context):
+              return "Hello DIO!"
